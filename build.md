@@ -1,4 +1,5 @@
 Music-Morphe (arm64-v8a): 9.35.54  
+Music-Morphe (arm-v7a): 9.35.54  
 Reddit-Morphe: 2026.40.0  
 YouTube-Morphe: 21.35.448  
 
@@ -7,7 +8,7 @@ Use [zygisk-detach](https://github.com/j-hc/zygisk-detach) to detach root Morphe
 
 [morphe-magisk-module](https://github.com/AzyrRuthless/morphe-magisk-module)
   
-Patches: MorpheApp/morphe-patches/patches-2.5.0.mpp  
-[Changelog](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.5.0)
+Patches: MorpheApp/morphe-patches/patches-2.6.0.mpp  
+[Changelog](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.6.0)
 
-CLI: MorpheApp/morphe-cli/morphe-desktop-2.6.3-all.jar    
+CLI: MorpheApp/morphe-cli/morphe-desktop-2.7.0-all.jar    
