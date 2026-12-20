@@ -19,7 +19,7 @@
 #include <sys/syscall.h>
 #include <unistd.h>
 
-/* KernelSU Constants (UAPI v6 / app_profile v4) */
+/* KernelSU Constants (UAPI v7 / app_profile v4) */
 #define KSU_APP_PROFILE_VER 4
 #define KSU_MAX_PACKAGE_NAME 256
 #define KSU_MAX_GROUPS 32
