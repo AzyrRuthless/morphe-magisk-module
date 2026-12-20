@@ -77,9 +77,12 @@ mount_rv() {
 		ch_desc_err "Error chcon: '$OP'"
 		return 1
 	fi
+	local used_nomount=false
 	if has_nomount; then
 		"$NM_BIN" rule del "${1}/base.apk" >/dev/null 2>&1
-		if ! "$NM_BIN" rule add "${1}/base.apk" "$RVPATH" >/dev/null 2>&1; then
+		if "$NM_BIN" rule add "${1}/base.apk" "$RVPATH" >/dev/null 2>&1; then
+			used_nomount=true
+		else
 			mount -o bind "$RVPATH" "${1}/base.apk"
 		fi
 	else
@@ -87,6 +90,9 @@ mount_rv() {
 	fi
 	am force-stop "$PKG_NAME"
 	cp -f "$MODDIR/module.prop.orig" "$MODDIR/module.prop"
+	if [ "$used_nomount" = true ]; then
+		ch_desc "✅ Mounted via NoMount"
+	fi
 	return 0
 }
 

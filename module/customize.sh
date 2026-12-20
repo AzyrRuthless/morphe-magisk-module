@@ -166,9 +166,14 @@ ui_print "* Mounting $PKG_NAME"
 mkdir -p "/data/adb/rvhc"
 mv -f "$MODPATH/base.apk" "$RVPATH"
 
+USED_NOMOUNT=false
 if has_nomount; then
 	"$NM_BIN" rule del "$BASEPATH/base.apk" >/dev/null 2>&1
-	if ! op=$("$NM_BIN" rule add "$BASEPATH/base.apk" "$RVPATH" 2>&1); then
+	if op=$("$NM_BIN" rule add "$BASEPATH/base.apk" "$RVPATH" 2>&1); then
+		USED_NOMOUNT=true
+		ui_print "  (via NoMount)"
+	else
+		ui_print "  (NoMount failed, falling back to bind mount)"
 		if ! op=$(su -M -c mount -o bind "$RVPATH" "$BASEPATH/base.apk" 2>&1); then
 			ui_print "ERROR: Mount failed!"
 			ui_print "$op"
@@ -205,6 +210,9 @@ fi
 
 rm -rf "${MODPATH:?}/bin" "$MODPATH/stock/"
 cp -f "$MODPATH/module.prop" "$MODPATH/module.prop.orig"
+if [ "$USED_NOMOUNT" = true ]; then
+	MODDIR="$MODPATH" ch_desc "✅ Mounted via NoMount"
+fi
 
 ui_print "* Done. No need to reboot."
 ui_print "  by AzyrRuthless & j-hc"
