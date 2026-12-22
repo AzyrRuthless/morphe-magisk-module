@@ -11,4 +11,4 @@ Use [zygisk-detach](https://github.com/j-hc/zygisk-detach) to detach root Morphe
 Patches: MorpheApp/morphe-patches/patches-2.6.0.mpp  
 [Changelog](https://github.com/MorpheApp/morphe-patches/releases/tag/v2.6.0)
 
-CLI: MorpheApp/morphe-cli/morphe-desktop-2.7.0-all.jar    
+CLI: MorpheApp/morphe-cli/morphe-desktop-2.8.0-all.jar    
